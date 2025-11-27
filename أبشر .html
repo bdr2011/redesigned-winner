@@ -1,0 +1,1153 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>دليل خدمات منصة أبشر</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+<style>
+:root {
+    --bg-light: #f5f7f8;
+    --bg-dark: #121212;
+    --text-light: #000;
+    --text-dark: #fff;
+    --primary-light: #006c35;
+    --primary-dark: #00994d;
+    --accent: #ff6b35;
+}
+
+* { box-sizing: border-box; transition: all 0.3s; }
+
+body {
+    font-family: "Cairo", sans-serif;
+    margin: 0;
+    background-color: var(--bg-light);
+    color: var(--text-light);
+    scroll-behavior: smooth;
+}
+
+nav {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    background-color: var(--primary-light);
+    padding: 15px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: #fff;
+    z-index: 1000;
+    box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+nav.scrolled { background-color: #004f27; }
+nav .logo { font-weight: bold; font-size: 22px; }
+nav a { color: white; text-decoration: none; margin: 0 10px; font-weight: bold; font-size: 13px; }
+nav button { background: none; border: none; color: white; cursor: pointer; font-size: 18px; }
+
+.mode-switcher {
+    cursor: pointer;
+    padding: 5px 10px;
+    border-radius: 5px;
+    background: rgba(255,255,255,0.2);
+}
+
+header {
+    background: linear-gradient(to bottom, var(--primary-light), var(--primary-dark));
+    padding: 120px 20px 60px;
+    text-align: center;
+    color: white;
+    margin-top: 50px;
+}
+header h1 { font-size: 40px; margin-bottom: 10px; }
+header p { font-size: 18px; opacity: 0.9; }
+
+.container { width: 90%; margin: auto; padding: 20px 0; }
+h2 { color: var(--primary-light); margin-top: 40px; }
+
+.search-container { margin: 20px 0; }
+#searchBox {
+    width: 100%;
+    padding: 12px 15px;
+    border: 2px solid var(--primary-light);
+    border-radius: 25px;
+    font-size: 16px;
+    background: white;
+}
+
+/* Statistics */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    margin: 40px 0;
+}
+.stat-card {
+    background: linear-gradient(135deg, var(--primary-light), var(--primary-dark));
+    color: white;
+    padding: 25px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.2);
+}
+.stat-card h3 { margin: 0; font-size: 32px; }
+.stat-card p { margin: 5px 0 0 0; opacity: 0.9; }
+
+/* Services Grid */
+.services-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+}
+
+.box, .contact, .faq-box {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    cursor: pointer;
+    transition: all 0.3s;
+    text-decoration: none;
+    color: inherit;
+}
+.box:hover { 
+    transform: translateY(-8px);
+    box-shadow: 0 8px 20px rgba(0,108,53,0.3);
+}
+.box h3 { color: var(--primary-light); margin-top: 0; font-size: 18px; }
+.box .description { font-size: 14px; color: #666; margin: 10px 0; }
+.box .steps { padding-right: 20px; margin: 10px 0; }
+.box .steps li { margin: 5px 0; font-size: 13px; }
+
+/* Testimonials */
+.testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 20px;
+    margin: 30px 0;
+}
+.testimonial-card {
+    background: white;
+    padding: 20px;
+    border-radius: 10px;
+    border-right: 4px solid var(--primary-light);
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+}
+.testimonial-card .stars { color: #ffc107; margin-bottom: 10px; }
+.testimonial-card p { margin: 10px 0; }
+.testimonial-card .author { font-weight: bold; color: var(--primary-light); }
+
+/* FAQ */
+.faq-box { margin: 20px 0; }
+.faq-item {
+    border-bottom: 1px solid #ddd;
+    padding: 15px 0;
+}
+.faq-question {
+    cursor: pointer;
+    font-weight: bold;
+    color: var(--primary-light);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 0;
+    padding: 0;
+}
+.faq-question::after {
+    content: "▼";
+    font-size: 12px;
+    transition: transform 0.3s;
+}
+.faq-question.open::after { transform: rotate(-180deg); }
+.faq-answer {
+    margin-top: 10px;
+    padding: 10px;
+    background: #f0f0f0;
+    border-radius: 5px;
+    display: none;
+    font-size: 14px;
+}
+
+/* Contact Form */
+.contact { margin: 40px 0; }
+input[type="text"], input[type="email"], .contact textarea {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 16px;
+}
+
+.contact button {
+    background: var(--primary-light);
+    color: white;
+    padding: 12px;
+    border: none;
+    border-radius: 6px;
+    width: 100%;
+    font-size: 16px;
+    cursor: pointer;
+    font-weight: bold;
+}
+.contact button:hover { background: var(--primary-dark); }
+
+#successMsg {
+    color: green;
+    display: none;
+    padding: 10px;
+    background: #d4edda;
+    border-radius: 5px;
+    margin: 10px 0;
+}
+
+/* Social Links */
+.social-links {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    margin: 30px 0;
+}
+.social-links a {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background: var(--primary-light);
+    color: white;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-decoration: none;
+    transition: all 0.3s;
+}
+.social-links a:hover { background: var(--primary-dark); transform: scale(1.2); }
+
+/* Top Button */
+#topBtn {
+    position: fixed;
+    bottom: 25px;
+    right: 25px;
+    background: var(--primary-light);
+    color: white;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: none;
+    font-size: 20px;
+    z-index: 999;
+}
+#topBtn:hover { background: var(--primary-dark); }
+
+/* Footer */
+footer {
+    text-align: center;
+    background: var(--primary-light);
+    color: white;
+    padding: 25px;
+    margin-top: 40px;
+}
+footer p { margin: 5px 0; }
+
+/* Dark Mode Styles */
+body.dark-mode {
+    background-color: var(--bg-dark);
+    color: var(--text-dark);
+}
+body.dark-mode .box,
+body.dark-mode .contact,
+body.dark-mode .faq-box,
+body.dark-mode .testimonial-card {
+    background-color: #1e1e1e;
+    color: var(--text-dark);
+}
+body.dark-mode input[type="text"],
+body.dark-mode input[type="email"],
+body.dark-mode textarea {
+    background-color: #2a2a2a;
+    color: var(--text-dark);
+    border-color: #444;
+}
+body.dark-mode .faq-answer {
+    background-color: #2a2a2a;
+}
+body.dark-mode .box .description {
+    color: #aaa;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    header h1 { font-size: 28px; }
+    nav a { margin: 0 5px; font-size: 11px; }
+    nav .logo { font-size: 18px; }
+    .stat-card h3 { font-size: 24px; }
+    .box h3 { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav id="navbar">
+    <div class="logo">🇸🇦 أبشر</div>
+    <button class="mode-switcher" onclick="toggleMode()" title="تبديل الوضع">🌙</button>
+    <div class="menu">
+        <a href="#about">عن أبشر</a>
+        <a href="#services">الخدمات</a>
+        <a href="#testimonials">الآراء</a>
+        <a href="#faq">الأسئلة</a>
+        <a href="#contact">تواصل</a>
+    </div>
+</nav>
+
+<header>
+    <h1>🎯 دليل خدمات منصة أبشر</h1>
+    <p>شرح شامل ل 50 خدمة من أبشر للمواطنين والمقيمين</p>
+</header>
+
+<div class="container">
+    <!-- Statistics Section -->
+    <div class="stats">
+        <div class="stat-card">
+            <h3>50+</h3>
+            <p>خدمة مشروحة</p>
+        </div>
+        <div class="stat-card">
+            <h3>5M+</h3>
+            <p>مستخدم نشط</p>
+        </div>
+        <div class="stat-card">
+            <h3>24/7</h3>
+            <p>متاح دائماً</p>
+        </div>
+        <div class="stat-card">
+            <h3>100%</h3>
+            <p>آمن وموثوق</p>
+        </div>
+    </div>
+
+    <h2 id="about">ما هي منصة أبشر؟</h2>
+    <p>منصة حكومية إلكترونية سعودية توفر أكثر من 300 خدمة للمواطنين والمقيمين. تم تطويرها لتوفير تجربة رقمية آمنة وسهلة، مما يقلل الحاجة للمراجعة الشخصية للمكاتب الحكومية. أبشر تدعم جميع الخدمات من جوازات وإقامة وتراخيص وغيرها.</p>
+
+    <!-- Services Section -->
+    <h2 id="services">🏢 50 خدمة من خدمات أبشر</h2>
+    <div class="search-container">
+        <input type="text" id="searchBox" placeholder="🔍 ابحث عن خدمة…">
+    </div>
+
+    <div class="services-grid">
+        <!-- 1 -->
+        <div class="box">
+            <h3>🛂 تجديد جواز السفر</h3>
+            <p class="description">تجديد جواز السفر منتهي الصلاحية</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول عبر النفاذ الموحد</li>
+                <li>✅ اختيار الجوازات</li>
+                <li>✅ طلب التجديد</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الجواز الجديد</li>
+            </ul>
+        </div>
+
+        <!-- 2 -->
+        <div class="box">
+            <h3>🛂 إصدار جواز جديد</h3>
+            <p class="description">إصدار جواز سفر لأول مرة</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب إلكترونياً</li>
+                <li>✅ إرفاق الوثائق المطلوبة</li>
+                <li>✅ دفع الرسوم الحكومية</li>
+                <li>✅ انتظار الموافقة</li>
+                <li>✅ استلام الجواز</li>
+            </ul>
+        </div>
+
+        <!-- 3 -->
+        <div class="box">
+            <h3>🏠 تجديد الإقامة</h3>
+            <p class="description">تجديد تصريح الإقامة منتهي الصلاحية</p>
+            <ul class="steps">
+                <li>✅ دخول حسابك في أبشر</li>
+                <li>✅ اختيار خدمة الإقامة</li>
+                <li>✅ تحديث البيانات</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استقبال الإقامة الجديدة</li>
+            </ul>
+        </div>
+
+        <!-- 4 -->
+        <div class="box">
+            <h3>🏠 الاستعلام عن صلاحية الإقامة</h3>
+            <p class="description">معرفة متى تنتهي صلاحية إقامتك</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ اختيار الاستعلامات</li>
+                <li>✅ البحث عن الإقامة</li>
+                <li>✅ عرض تاريخ الانتهاء</li>
+                <li>✅ معرفة الأيام المتبقية</li>
+            </ul>
+        </div>
+
+        <!-- 5 -->
+        <div class="box">
+            <h3>🚗 الاستعلام عن المخالفات</h3>
+            <p class="description">البحث عن جميع المخالفات المرورية</p>
+            <ul class="steps">
+                <li>✅ فتح الحساب الشخصي</li>
+                <li>✅ اختيار المرور</li>
+                <li>✅ استعلام المخالفات</li>
+                <li>✅ عرض التفاصيل</li>
+                <li>✅ دفع المخالفات</li>
+            </ul>
+        </div>
+
+        <!-- 6 -->
+        <div class="box">
+            <h3>🚗 دفع المخالفات المرورية</h3>
+            <p class="description">سداد رسوم المخالفات أون لاين</p>
+            <ul class="steps">
+                <li>✅ استعلام المخالفات أولاً</li>
+                <li>✅ اختيار الدفع الإلكتروني</li>
+                <li>✅ إدخال بيانات البطاقة</li>
+                <li>✅ التأكيد والدفع</li>
+                <li>✅ استقبال إيصال الدفع</li>
+            </ul>
+        </div>
+
+        <!-- 7 -->
+        <div class="box">
+            <h3>🎓 تجديد رخصة القيادة</h3>
+            <p class="description">تجديد رخصة القيادة منتهية الصلاحية</p>
+            <ul class="steps">
+                <li>✅ فتح حسابك</li>
+                <li>✅ اختيار المرور</li>
+                <li>✅ طلب تجديد الرخصة</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الرخصة الجديدة</li>
+            </ul>
+        </div>
+
+        <!-- 8 -->
+        <div class="box">
+            <h3>🎓 إصدار رخصة قيادة جديدة</h3>
+            <p class="description">الحصول على رخصة قيادة لأول مرة</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إجراء الفحص الطبي</li>
+                <li>✅ اختبار السياقة</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استقبال الرخصة</li>
+            </ul>
+        </div>
+
+        <!-- 9 -->
+        <div class="box">
+            <h3>🆔 إصدار الهوية الوطنية</h3>
+            <p class="description">الحصول على هوية وطنية جديدة</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إحضار الوثائق</li>
+                <li>✅ التصوير البيومتري</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الهوية</li>
+            </ul>
+        </div>
+
+        <!-- 10 -->
+        <div class="box">
+            <h3>🆔 تجديد الهوية الوطنية</h3>
+            <p class="description">تجديد بطاقة الهوية منتهية الصلاحية</p>
+            <ul class="steps">
+                <li>✅ زيارة أقرب فرع</li>
+                <li>✅ تقديم الهوية القديمة</li>
+                <li>✅ التصوير الجديد</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الهوية الجديدة</li>
+            </ul>
+        </div>
+
+        <!-- 11 -->
+        <div class="box">
+            <h3>👨‍👩‍👧‍👦 سجل الأسرة</h3>
+            <p class="description">استخراج وتحديث سجل الأسرة</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إحضار هوية الزوج</li>
+                <li>✅ إرفاق شهادات الميلاد</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استقبال السجل</li>
+            </ul>
+        </div>
+
+        <!-- 12 -->
+        <div class="box">
+            <h3>📍 العنوان الوطني</h3>
+            <p class="description">تسجيل وتحديث العنوان الوطني</p>
+            <ul class="steps">
+                <li>✅ فتح تطبيق أبشر</li>
+                <li>✅ اختيار العنوان الوطني</li>
+                <li>✅ تحديث البيانات</li>
+                <li>✅ تأكيد الموقع</li>
+                <li>✅ حفظ التحديثات</li>
+            </ul>
+        </div>
+
+        <!-- 13 -->
+        <div class="box">
+            <h3>🚙 شراء مركبة (مبايعة)</h3>
+            <p class="description">إتمام عملية شراء مركبة إلكترونياً</p>
+            <ul class="steps">
+                <li>✅ اتفاق مع البائع</li>
+                <li>✅ إدخال بيانات المركبة</li>
+                <li>✅ التوقيع الإلكتروني</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ تحويل الملكية</li>
+            </ul>
+        </div>
+
+        <!-- 14 -->
+        <div class="box">
+            <h3>🚙 بيع مركبة (مبايعة)</h3>
+            <p class="description">إتمام عملية بيع مركبة إلكترونياً</p>
+            <ul class="steps">
+                <li>✅ تقديم طلب البيع</li>
+                <li>✅ إدخال بيانات المشتري</li>
+                <li>✅ التوقيع الإلكتروني</li>
+                <li>✅ تسليم المركبة</li>
+                <li>✅ نقل الملكية</li>
+            </ul>
+        </div>
+
+        <!-- 15 -->
+        <div class="box">
+            <h3>📋 تسجيل مركبة جديدة</h3>
+            <p class="description">تسجيل مركبة جديدة في المرور</p>
+            <ul class="steps">
+                <li>✅ إحضار الفاتورة</li>
+                <li>✅ تقديم البيانات</li>
+                <li>✅ دفع رسوم التسجيل</li>
+                <li>✅ استخراج اللوحات</li>
+                <li>✅ استلام الرخصة</li>
+            </ul>
+        </div>
+
+        <!-- 16 -->
+        <div class="box">
+            <h3>🏢 تسجيل نشاط تجاري</h3>
+            <p class="description">تسجيل مشروع أو نشاط تجاري جديد</p>
+            <ul class="steps">
+                <li>✅ إعداد الوثائق</li>
+                <li>✅ تقديم الطلب</li>
+                <li>✅ دفع رسوم التسجيل</li>
+                <li>✅ المراجعة والموافقة</li>
+                <li>✅ استقبال الترخيص</li>
+            </ul>
+        </div>
+
+        <!-- 17 -->
+        <div class="box">
+            <h3>🎫 تجديد رخصة النشاط التجاري</h3>
+            <p class="description">تجديد ترخيص النشاط السنوي</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ اختيار التجديد</li>
+                <li>✅ تحديث البيانات</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استقبال الرخصة الجديدة</li>
+            </ul>
+        </div>
+
+        <!-- 18 -->
+        <div class="box">
+            <h3>👷 الاستعلام عن العمال</h3>
+            <p class="description">البحث عن معلومات العمالة والعقود</p>
+            <ul class="steps">
+                <li>✅ فتح حساب صاحب عمل</li>
+                <li>✅ اختيار الاستعلامات</li>
+                <li>✅ البحث عن العامل</li>
+                <li>✅ عرض البيانات الشاملة</li>
+                <li>✅ تحميل التقارير</li>
+            </ul>
+        </div>
+
+        <!-- 19 -->
+        <div class="box">
+            <h3>⚖ نقل الكفالة</h3>
+            <p class="description">نقل كفالة العامل لصاحب عمل آخر</p>
+            <ul class="steps">
+                <li>✅ موافقة صاحب العمل الأول</li>
+                <li>✅ توافق صاحب العمل الثاني</li>
+                <li>✅ تقديم الطلب</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ إتمام النقل</li>
+            </ul>
+        </div>
+
+        <!-- 20 -->
+        <div class="box">
+            <h3>⚠ بلاغات الهروب</h3>
+            <p class="description">تقديم وإدارة بلاغات هروب العمال</p>
+            <ul class="steps">
+                <li>✅ تقديم البلاغ</li>
+                <li>✅ إدخال بيانات العامل</li>
+                <li>✅ شرح الأسباب</li>
+                <li>✅ متابعة البلاغ</li>
+                <li>✅ سحب البلاغ عند الاتفاق</li>
+            </ul>
+        </div>
+
+        <!-- 21 -->
+        <div class="box">
+            <h3>🔐 التفويض الإلكتروني</h3>
+            <p class="description">إعطاء صلاحيات لآخرين للتعامل نيابة عنك</p>
+            <ul class="steps">
+                <li>✅ دخول حسابك</li>
+                <li>✅ اختيار التفويضات</li>
+                <li>✅ تحديد المفوض</li>
+                <li>✅ اختيار الصلاحيات</li>
+                <li>✅ تأكيد التفويض</li>
+            </ul>
+        </div>
+
+        <!-- 22 -->
+        <div class="box">
+            <h3>📄 شهادة الميلاد</h3>
+            <p class="description">استخراج شهادة ميلاد</p>
+            <ul class="steps">
+                <li>✅ تقديم طلب الاستخراج</li>
+                <li>✅ إدخال البيانات الأساسية</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ التحقق من البيانات</li>
+                <li>✅ استقبال الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 23 -->
+        <div class="box">
+            <h3>📄 شهادة الوفاة</h3>
+            <p class="description">استخراج شهادة الوفاة</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إحضار المستندات</li>
+                <li>✅ التحقق من الوفاة</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 24 -->
+        <div class="box">
+            <h3>💒 شهادة الزواج</h3>
+            <p class="description">استخراج شهادة الزواج الرسمية</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إحضار الهوية والجواز</li>
+                <li>✅ تقديم عقد الزواج</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استقبال الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 25 -->
+        <div class="box">
+            <h3>💔 شهادة الانفصال</h3>
+            <p class="description">استخراج شهادة الطلاق أو الانفصال</p>
+            <ul class="steps">
+                <li>✅ تقديم حكم الطلاق</li>
+                <li>✅ إدخال البيانات</li>
+                <li>✅ التحقق من الحكم</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 26 -->
+        <div class="box">
+            <h3>🆔 البطاقة الذكية</h3>
+            <p class="description">الحصول على البطاقة الذكية للهوية</p>
+            <ul class="steps">
+                <li>✅ طلب البطاقة الذكية</li>
+                <li>✅ دفع الرسوم الإضافية</li>
+                <li>✅ التصوير والبيانات</li>
+                <li>✅ انتظار الإعداد</li>
+                <li>✅ استقبال البطاقة</li>
+            </ul>
+        </div>
+
+        <!-- 27 -->
+        <div class="box">
+            <h3>🔑 النفاذ الوطني الموحد</h3>
+            <p class="description">إنشاء حساب النفاذ الموحد</p>
+            <ul class="steps">
+                <li>✅ الدخول للموقع الرسمي</li>
+                <li>✅ إنشاء حساب جديد</li>
+                <li>✅ إدخال البريد والهاتف</li>
+                <li>✅ التحقق ثنائي</li>
+                <li>✅ تفعيل الحساب</li>
+            </ul>
+        </div>
+
+        <!-- 28 -->
+        <div class="box">
+            <h3>🏦 الفحص الطبي</h3>
+            <p class="description">الفحص الطبي للمقيمين الجدد</p>
+            <ul class="steps">
+                <li>✅ حجز موعد في مركز معتمد</li>
+                <li>✅ إجراء الفحوصات</li>
+                <li>✅ استقبال النتائج</li>
+                <li>✅ تحميل على أبشر</li>
+                <li>✅ موافقة الجهات المختصة</li>
+            </ul>
+        </div>
+
+        <!-- 29 -->
+        <div class="box">
+            <h3>💉 التطعيمات والتحصينات</h3>
+            <p class="description">متابعة التطعيمات المطلوبة</p>
+            <ul class="steps">
+                <li>✅ حجز موعد في المراكز</li>
+                <li>✅ الحصول على التطعيمات</li>
+                <li>✅ استقبال الشهادات</li>
+                <li>✅ تحديث في أبشر</li>
+                <li>✅ متابعة الصحة</li>
+            </ul>
+        </div>
+
+        <!-- 30 -->
+        <div class="box">
+            <h3>📞 تجديد الحدود</h3>
+            <p class="description">تجديد حدود الممتلكات والعقارات</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إرفاق الخرائط</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ المراجعة الميدانية</li>
+                <li>✅ استقبال الموافقة</li>
+            </ul>
+        </div>
+
+        <!-- 31 -->
+        <div class="box">
+            <h3>🏠 استخراج طلب قرض</h3>
+            <p class="description">الحصول على طلب قرض عقاري</p>
+            <ul class="steps">
+                <li>✅ تقديم الطلب</li>
+                <li>✅ إحضار المستندات</li>
+                <li>✅ التقييم العقاري</li>
+                <li>✅ الموافقة المبدئية</li>
+                <li>✅ إتمام الإجراءات</li>
+            </ul>
+        </div>
+
+        <!-- 32 -->
+        <div class="box">
+            <h3>💰 الاستعلام عن الرصيد</h3>
+            <p class="description">معرفة رصيدك وحسابك البنكي</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ اختيار المحفظة</li>
+                <li>✅ عرض الرصيد الحالي</li>
+                <li>✅ تفاصيل العمليات</li>
+                <li>✅ تحميل الكشوف</li>
+            </ul>
+        </div>
+
+        <!-- 33 -->
+        <div class="box">
+            <h3>📊 استخراج تقرير</h3>
+            <p class="description">الحصول على تقارير حكومية</p>
+            <ul class="steps">
+                <li>✅ اختيار نوع التقرير</li>
+                <li>✅ تحديد المعايير</li>
+                <li>✅ طلب التقرير</li>
+                <li>✅ دفع الرسوم إن وجدت</li>
+                <li>✅ تحميل التقرير</li>
+            </ul>
+        </div>
+
+        <!-- 34 -->
+        <div class="box">
+            <h3>📱 تحديث البيانات الشخصية</h3>
+            <p class="description">تحديث معلوماتك الشخصية</p>
+            <ul class="steps">
+                <li>✅ دخول الحساب</li>
+                <li>✅ اختيار البيانات الشخصية</li>
+                <li>✅ تعديل المعلومات</li>
+                <li>✅ إرفاق الوثائق الجديدة</li>
+                <li>✅ تأكيد التحديث</li>
+            </ul>
+        </div>
+
+        <!-- 35 -->
+        <div class="box">
+            <h3>🎓 الشهادات الدراسية</h3>
+            <p class="description">استخراج شهادات دراسية موثقة</p>
+            <ul class="steps">
+                <li>✅ التواصل مع المدرسة</li>
+                <li>✅ تقديم الطلب</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ التوثيق الحكومي</li>
+                <li>✅ استقبال الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 36 -->
+        <div class="box">
+            <h3>💼 شهادات الخبرة</h3>
+            <p class="description">الحصول على شهادات الخبرة المهنية</p>
+            <ul class="steps">
+                <li>✅ طلب من صاحب العمل</li>
+                <li>✅ توثيق الشهادة</li>
+                <li>✅ إضافة الختم الرسمي</li>
+                <li>✅ دفع الرسوم</li>
+                <li>✅ استلام الشهادة</li>
+            </ul>
+        </div>
+
+        <!-- 37 -->
+        <div class="box">
+            <h3>🚫 إلغاء التفويضات</h3>
+            <p class="description">إلغاء التفويضات السابقة</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ اختيار التفويضات</li>
+                <li>✅ تحديد التفويض المراد حذفه</li>
+                <li>✅ تأكيد الحذف</li>
+                <li>✅ إتمام الإلغاء</li>
+            </ul>
+        </div>
+
+        <!-- 38 -->
+        <div class="box">
+            <h3>🎫 طلبات الخدمات</h3>
+            <p class="description">متابعة حالة طلبات الخدمات المقدمة</p>
+            <ul class="steps">
+                <li>✅ دخول الحساب</li>
+                <li>✅ عرض الطلبات</li>
+                <li>✅ تتبع الحالة</li>
+                <li>✅ معرفة التحديثات</li>
+                <li>✅ استقبال الإشعارات</li>
+            </ul>
+        </div>
+
+        <!-- 39 -->
+        <div class="box">
+            <h3>📞 خدمة العملاء</h3>
+            <p class="description">التواصل مع فريق الدعم الفني</p>
+            <ul class="steps">
+                <li>✅ فتح تذكرة دعم</li>
+                <li>✅ شرح المشكلة</li>
+                <li>✅ إرفاق المستندات</li>
+                <li>✅ انتظار الرد</li>
+                <li>✅ متابعة الحل</li>
+            </ul>
+        </div>
+
+        <!-- 40 -->
+        <div class="box">
+            <h3>⚙ إعدادات الحساب</h3>
+            <p class="description">تخصيص إعدادات حسابك الشخصي</p>
+            <ul class="steps">
+                <li>✅ فتح الإعدادات</li>
+                <li>✅ تغيير كلمة المرور</li>
+                <li>✅ تحديث رقم الهاتف</li>
+                <li>✅ تفعيل التحقق الثنائي</li>
+                <li>✅ حفظ الإعدادات</li>
+            </ul>
+        </div>
+
+        <!-- 41 -->
+        <div class="box">
+            <h3>🔐 الأمان والخصوصية</h3>
+            <p class="description">حماية بيانات الحساب الشخصية</p>
+            <ul class="steps">
+                <li>✅ فحص نشاط الحساب</li>
+                <li>✅ تحديد الأجهزة المتصلة</li>
+                <li>✅ إلغاء الجلسات القديمة</li>
+                <li>✅ تفعيل المصادقة الثنائية</li>
+                <li>✅ إدارة الأذونات</li>
+            </ul>
+        </div>
+
+        <!-- 42 -->
+        <div class="box">
+            <h3>🏦 الحسابات البنكية</h3>
+            <p class="description">إضافة حساب بنكي للدفع</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ اختيار الحسابات</li>
+                <li>✅ إضافة حساب بنكي</li>
+                <li>✅ التحقق من الحساب</li>
+                <li>✅ تأكيد البيانات</li>
+            </ul>
+        </div>
+
+        <!-- 43 -->
+        <div class="box">
+            <h3>🎫 الرسوم والأسعار</h3>
+            <p class="description">معرفة رسوم الخدمات المختلفة</p>
+            <ul class="steps">
+                <li>✅ فتح قائمة الرسوم</li>
+                <li>✅ اختيار الخدمة</li>
+                <li>✅ عرض الرسوم الحالية</li>
+                <li>✅ معرفة طرق الدفع</li>
+                <li>✅ حساب التكاليف الكلية</li>
+            </ul>
+        </div>
+
+        <!-- 44 -->
+        <div class="box">
+            <h3>📋 الفواتير والإيصالات</h3>
+            <p class="description">الحصول على الفواتير والإيصالات</p>
+            <ul class="steps">
+                <li>✅ فتح السجلات</li>
+                <li>✅ اختيار الفترة الزمنية</li>
+                <li>✅ عرض الفواتير</li>
+                <li>✅ تحميل الإيصالات</li>
+                <li>✅ طباعة المستندات</li>
+            </ul>
+        </div>
+
+        <!-- 45 -->
+        <div class="box">
+            <h3>🌐 تغيير اللغة</h3>
+            <p class="description">تغيير لغة واجهة المنصة</p>
+            <ul class="steps">
+                <li>✅ فتح الإعدادات</li>
+                <li>✅ اختيار اللغة</li>
+                <li>✅ اختيار اللغة المفضلة</li>
+                <li>✅ حفظ التغيير</li>
+                <li>✅ إعادة تحميل الصفحة</li>
+            </ul>
+        </div>
+
+        <!-- 46 -->
+        <div class="box">
+            <h3>📲 تطبيق الجوال</h3>
+            <p class="description">تحميل واستخدام تطبيق أبشر</p>
+            <ul class="steps">
+                <li>✅ البحث في المتجر</li>
+                <li>✅ تحميل التطبيق</li>
+                <li>✅ تثبيت التطبيق</li>
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ استخدام الخدمات</li>
+            </ul>
+        </div>
+
+        <!-- 47 -->
+        <div class="box">
+            <h3>🔔 الإشعارات والتنبيهات</h3>
+            <p class="description">إدارة الإشعارات والتنبيهات</p>
+            <ul class="steps">
+                <li>✅ فتح الإعدادات</li>
+                <li>✅ اختيار الإشعارات</li>
+                <li>✅ تحديد نوع التنبيهات</li>
+                <li>✅ تفعيل/تعطيل الإشعارات</li>
+                <li>✅ حفظ التفضيلات</li>
+            </ul>
+        </div>
+
+        <!-- 48 -->
+        <div class="box">
+            <h3>📊 سجل النشاط</h3>
+            <p class="description">مراجعة سجل أنشطة حسابك</p>
+            <ul class="steps">
+                <li>✅ تسجيل الدخول</li>
+                <li>✅ فتح السجل</li>
+                <li>✅ عرض الأنشطة</li>
+                <li>✅ تصفية حسب التاريخ</li>
+                <li>✅ تحميل التقرير</li>
+            </ul>
+        </div>
+
+        <!-- 49 -->
+        <div class="box">
+            <h3>🆘 الشكاوى والمقترحات</h3>
+            <p class="description">تقديم شكوى أو اقتراح للمنصة</p>
+            <ul class="steps">
+                <li>✅ فتح نموذج الشكاوى</li>
+                <li>✅ اختيار نوع الشكوى</li>
+                <li>✅ شرح المشكلة</li>
+                <li>✅ إرفاق الأدلة</li>
+                <li>✅ إرسال الشكوى</li>
+            </ul>
+        </div>
+
+        <!-- 50 -->
+        <div class="box">
+            <h3>🎓 الدروس والشروحات</h3>
+            <p class="description">الوصول إلى شروحات الخدمات</p>
+            <ul class="steps">
+                <li>✅ فتح مركز المساعدة</li>
+                <li>✅ اختيار الخدمة</li>
+                <li>✅ عرض الشرح</li>
+                <li>✅ مشاهدة الفيديوهات</li>
+                <li>✅ قراءة الأسئلة الشائعة</li>
+            </ul>
+        </div>
+    </div>
+
+    <!-- Testimonials Section -->
+    <h2 id="testimonials">⭐ آراء المستخدمين</h2>
+    <div class="testimonials">
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"خدمة ممتازة وسهلة جداً، وفرت وقتي وجهدي كثيراً!"</p>
+            <p class="author">- محمد علي</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"منصة احترافية وآمنة، أستخدمها في جميع معاملاتي الحكومية."</p>
+            <p class="author">- فاطمة أحمد</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"تطبيق رائع يوفر الكثير من الوقت والجهد."</p>
+            <p class="author">- خالد محمد</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐</div>
+            <p>"جيدة جداً لكن تحتاج تحسينات في سرعة الموقع"</p>
+            <p class="author">- سارة خالد</p>
+        </div>
+        <div class="testimonial-card">
+            <div class="stars">⭐⭐⭐⭐⭐</div>
+            <p>"الخدمة أكثر من رائعة، لا تستطيع أن أعيش بدونها!"</p>
+            <p class="author">- عائشة علي</p>
+        </div>
+    </div>
+
+    <!-- FAQ Section -->
+    <h2 id="faq">❓ الأسئلة الشائعة</h2>
+    <div class="faq-box">
+        <div class="faq-item">
+            <h3 class="faq-question">هل الخدمات مجانية؟</h3>
+            <p class="faq-answer">معظم خدمات أبشر مجانية، لكن هناك رسوم حكومية محددة لبعض الخدمات مثل تجديد الجوازات والرخص والهويات.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">هل يمكن استخدام أبشر من الجوال؟</h3>
+            <p class="faq-answer">نعم، عبر تطبيق أبشر المتوفر على iOS و Android بشكل مجاني وآمن تماماً.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">ما هي متطلبات التسجيل في أبشر؟</h3>
+            <p class="faq-answer">تحتاج إلى رقم الهوية الوطنية أو رقم الإقامة والبريد الإلكتروني وهاتف محمول صحيح.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">هل أبشر آمنة وموثوقة؟</h3>
+            <p class="faq-answer">نعم، منصة أبشر توفر أعلى مستويات الأمان والتشفير مع التحقق الثنائي والحماية المتقدمة.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">كم من الوقت تستغرق معاملة واحدة؟</h3>
+            <p class="faq-answer">معظم المعاملات تتم فوراً، وبعضها يستغرق من 1-3 أيام عمل حسب نوع الخدمة.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">ماذا أفعل إذا نسيت كلمة المرور؟</h3>
+            <p class="faq-answer">استخدم خاصية "نسيت كلمة المرور" على صفحة التسجيل، وسيتم إرسال رابط لاستعادة الحساب إلى بريدك.</p>
+        </div>
+        <div class="faq-item">
+            <h3 class="faq-question">هل يمكن استخدام أبشر للمقيمين؟</h3>
+            <p class="faq-answer">نعم، جميع خدمات أبشر متاحة للمقيمين باستخدام رقم الإقامة بشكل كامل.</p>
+        </div>
+    </div>
+
+    <!-- Contact Form -->
+    <div class="contact" id="contact">
+        <h2>📧 تواصل معنا</h2>
+        <p>هل لديك أسئلة أو اقتراحات؟ نود سماع رأيك!</p>
+        <input type="text" id="name" placeholder="الاسم">
+        <input type="email" id="email" placeholder="البريد الإلكتروني">
+        <textarea id="msg" rows="5" placeholder="رسالتك..."></textarea>
+        <button onclick="sendMessage()">📤 إرسال الرسالة</button>
+        <p id="successMsg">✅ شكراً! تم إرسال رسالتك بنجاح. سنرد عليك قريباً!</p>
+    </div>
+
+    <!-- Social Links -->
+    <div class="social-links">
+        <a href="https://twitter.com/Absher_SA" target="_blank" title="تويتر"><i class="fab fa-twitter"></i></a>
+        <a href="https://www.facebook.com/AbsherSA" target="_blank" title="فيسبوك"><i class="fab fa-facebook"></i></a>
+        <a href="https://www.instagram.com/absher_sa/" target="_blank" title="إنستجرام"><i class="fab fa-instagram"></i></a>
+        <a href="https://www.youtube.com/channel/UCw_nPLZJiYhqPk1HVvKnzEQ" target="_blank" title="يوتيوب"><i class="fab fa-youtube"></i></a>
+    </div>
+</div>
+
+<button id="topBtn" onclick="scrollToTop()" title="العودة للأعلى">▲</button>
+
+<footer>
+    <p>© 2025 — دليل خدمات منصة أبشر | جميع الحقوق محفوظة</p>
+    <p>📞 للدعم الفني: 1900 | 🌐 www.absher.sa</p>
+</footer>
+
+<script>
+// Dark Mode
+let darkMode = localStorage.getItem('darkMode') === 'true';
+if (darkMode) {
+    document.body.classList.add('dark-mode');
+    document.querySelector('.mode-switcher').textContent = '☀';
+}
+
+function toggleMode() {
+    darkMode = !darkMode;
+    document.body.classList.toggle('dark-mode');
+    localStorage.setItem('darkMode', darkMode);
+    document.querySelector('.mode-switcher').textContent = darkMode ? '☀' : '🌙';
+}
+
+// Navbar scroll effect
+const navbar = document.getElementById("navbar");
+window.addEventListener("scroll", () => {
+    navbar.classList.toggle("scrolled", window.scrollY > 50);
+    document.getElementById("topBtn").style.display = window.scrollY > 300 ? "block" : "none";
+});
+
+// FAQ Toggle
+document.querySelectorAll(".faq-question").forEach(q => {
+    q.addEventListener("click", () => {
+        const a = q.nextElementSibling;
+        const isOpen = a.style.display === "block";
+        document.querySelectorAll(".faq-answer").forEach(ans => ans.style.display = "none");
+        document.querySelectorAll(".faq-question").forEach(qq => qq.classList.remove("open"));
+        if (!isOpen) {
+            a.style.display = "block";
+            q.classList.add("open");
+        }
+    });
+});
+
+// Contact Form
+function sendMessage() {
+    const name = document.getElementById("name").value;
+    const email = document.getElementById("email").value;
+    const msg = document.getElementById("msg").value;
+    
+    if (name && email && msg) {
+        document.getElementById("successMsg").style.display = "block";
+        document.getElementById("name").value = "";
+        document.getElementById("email").value = "";
+        document.getElementById("msg").value = "";
+        setTimeout(() => {
+            document.getElementById("successMsg").style.display = "none";
+        }, 4000);
+    } else {
+        alert("الرجاء ملء جميع الحقول");
+    }
+}
+
+// Search Functionality
+const searchBox = document.getElementById("searchBox");
+const serviceBoxes = document.querySelectorAll(".services-grid .box");
+searchBox.addEventListener("keyup", () => {
+    const value = searchBox.value.toLowerCase();
+    serviceBoxes.forEach(box => {
+        const text = box.innerText.toLowerCase();
+        box.style.display = text.includes(value) ? "block" : "none";
+    });
+});
+
+// Scroll to Top
+function scrollToTop() {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+</script>
+
+</body>
+</html>
